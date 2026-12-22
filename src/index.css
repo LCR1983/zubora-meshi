@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-peach: #ffc79a;
+  --color-peach-soft: #ffe3c9;
+  --color-orange: #f98a3c;
+  --color-orange-deep: #b04a0c;
+  --color-cream: #fff8e8;
+  --color-mint: #b5e6d3;
+  --color-mint-soft: #e2f6ee;
+  --color-mint-deep: #1d6b52;
+  --color-lemon: #ffe27a;
+  --color-ink: #47291a;
+  --color-ink-soft: #7a5540;
+
+  --font-pop: 'Mochiy Pop One', 'Hiragino Maru Gothic ProN', 'Zen Maru Gothic', sans-serif;
+  --font-maru: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Meiryo', sans-serif;
+  /* ガチ解説だけ急に真顔になるための明朝 */
+  --font-mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+
+  --animate-toss: toss 0.8s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes toss {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-28px) rotate(14deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-cream);
+  }
+  body {
+    font-family: var(--font-maru);
+    font-weight: 500;
+    color: var(--color-ink);
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+  /* 日本語の見出しが変な位置で折れないように、文節で改行する */
+  h1,
+  h2,
+  h3 {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-mint-deep);
+    outline-offset: 3px;
+  }
+}
+
+/* レシートの上下のギザギザ */
+@utility receipt {
+  --zig: 10px;
+  padding-block: calc(var(--zig) + 1.25rem);
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--zig) * 2)
+      var(--zig) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - var(--zig) * 2) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--zig) * 2)
+      var(--zig) repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
